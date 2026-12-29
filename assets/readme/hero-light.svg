@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320" role="img" aria-labelledby="hero-light-title hero-light-desc">
+  <title id="hero-light-title">cubrid-build-coordinator: Foreground Build and Install Coordinator</title>
+  <desc id="hero-light-desc">Serialize CUBRID CMake builds with flock, protect active installations, inspect lock owners, and defer busy installs with exit 75.</desc>
+
+  <rect x="1" y="1" width="1198" height="318" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <rect x="44" y="48" width="4" height="224" rx="2" fill="#0f766e"/>
+
+  <text x="68" y="88" font-family="ui-monospace, &quot;Cascadia Mono&quot;, &quot;Cascadia Code&quot;, Consolas, &quot;SF Mono&quot;, SFMono-Regular, Menlo, &quot;Liberation Mono&quot;, &quot;DejaVu Sans Mono&quot;, &quot;Malgun Gothic&quot;, monospace" font-size="18" font-weight="600" letter-spacing="1.2" fill="#64748b">LINUX BUILD COORDINATOR</text>
+  <text x="68" y="148" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI Variable&quot;, &quot;Segoe UI&quot;, &quot;Noto Sans&quot;, &quot;Liberation Sans&quot;, &quot;Malgun Gothic&quot;, sans-serif" font-size="40" font-weight="700" fill="#0f172a">cubrid-build-coordinator</text>
+  <text x="68" y="192" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI Variable&quot;, &quot;Segoe UI&quot;, &quot;Noto Sans&quot;, &quot;Liberation Sans&quot;, &quot;Malgun Gothic&quot;, sans-serif" font-size="21" font-weight="400" fill="#334155">Serialize CUBRID builds and protect prefixes</text>
+  <text x="68" y="246" xml:space="preserve" font-family="ui-monospace, &quot;Cascadia Mono&quot;, &quot;Cascadia Code&quot;, Consolas, &quot;SF Mono&quot;, SFMono-Regular, Menlo, &quot;Liberation Mono&quot;, &quot;DejaVu Sans Mono&quot;, &quot;Malgun Gothic&quot;, monospace" font-size="18" font-weight="500" fill="#64748b">configure -&gt; build -&gt; install  |  exit 75</text>
+
+  <rect x="676" y="38" width="484" height="244" rx="6" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <line x1="676" y1="84" x2="1160" y2="84" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="698" y="67" font-family="ui-monospace, &quot;Cascadia Mono&quot;, &quot;Cascadia Code&quot;, Consolas, &quot;SF Mono&quot;, SFMono-Regular, Menlo, &quot;Liberation Mono&quot;, &quot;DejaVu Sans Mono&quot;, &quot;Malgun Gothic&quot;, monospace" font-size="18" font-weight="500" fill="#64748b">$ cubrid-build-coordinator</text>
+  <circle cx="1136" cy="61" r="5" fill="#0f766e"/>
+
+  <text x="698" y="124" font-family="ui-monospace, &quot;Cascadia Mono&quot;, &quot;Cascadia Code&quot;, Consolas, &quot;SF Mono&quot;, SFMono-Regular, Menlo, &quot;Liberation Mono&quot;, &quot;DejaVu Sans Mono&quot;, &quot;Malgun Gothic&quot;, monospace" font-size="18" font-weight="600" fill="#0f172a">configure</text>
+  <rect x="1004" y="102" width="136" height="30" rx="6" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="1072" y="123" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI Variable&quot;, &quot;Segoe UI&quot;, &quot;Noto Sans&quot;, &quot;Liberation Sans&quot;, &quot;Malgun Gothic&quot;, sans-serif" font-size="18" font-weight="500" fill="#64748b">build lock</text>
+
+  <text x="698" y="168" font-family="ui-monospace, &quot;Cascadia Mono&quot;, &quot;Cascadia Code&quot;, Consolas, &quot;SF Mono&quot;, SFMono-Regular, Menlo, &quot;Liberation Mono&quot;, &quot;DejaVu Sans Mono&quot;, &quot;Malgun Gothic&quot;, monospace" font-size="18" font-weight="600" fill="#0f172a">build</text>
+  <rect x="1004" y="146" width="136" height="30" rx="6" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="1072" y="167" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI Variable&quot;, &quot;Segoe UI&quot;, &quot;Noto Sans&quot;, &quot;Liberation Sans&quot;, &quot;Malgun Gothic&quot;, sans-serif" font-size="18" font-weight="500" fill="#64748b">build lock</text>
+
+  <text x="698" y="212" font-family="ui-monospace, &quot;Cascadia Mono&quot;, &quot;Cascadia Code&quot;, Consolas, &quot;SF Mono&quot;, SFMono-Regular, Menlo, &quot;Liberation Mono&quot;, &quot;DejaVu Sans Mono&quot;, &quot;Malgun Gothic&quot;, monospace" font-size="18" font-weight="500" fill="#334155">install</text>
+  <rect x="1004" y="190" width="136" height="30" rx="6" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="1072" y="211" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI Variable&quot;, &quot;Segoe UI&quot;, &quot;Noto Sans&quot;, &quot;Liberation Sans&quot;, &quot;Malgun Gothic&quot;, sans-serif" font-size="18" font-weight="600" fill="#0f766e">0s wait</text>
+
+  <text x="698" y="256" font-family="ui-monospace, &quot;Cascadia Mono&quot;, &quot;Cascadia Code&quot;, Consolas, &quot;SF Mono&quot;, SFMono-Regular, Menlo, &quot;Liberation Mono&quot;, &quot;DejaVu Sans Mono&quot;, &quot;Malgun Gothic&quot;, monospace" font-size="18" font-weight="500" fill="#334155">locks --all --json</text>
+  <rect x="1004" y="234" width="136" height="30" rx="6" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="1072" y="255" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI Variable&quot;, &quot;Segoe UI&quot;, &quot;Noto Sans&quot;, &quot;Liberation Sans&quot;, &quot;Malgun Gothic&quot;, sans-serif" font-size="18" font-weight="600" fill="#0f766e">exit 75</text>
+</svg>

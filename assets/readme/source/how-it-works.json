@@ -1,0 +1,154 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "How cubrid-build-coordinator works",
+    "locale": "en",
+    "quality_profile": "showcase",
+    "output": "how-it-works.html",
+    "repository": {
+      "url": "https://github.com/vimkim/cubrid-build-coordinator.git",
+      "provider": "github",
+      "revision": "5428855390813cd1a1c2249cf8527e59264baf05"
+    },
+    "legend": {
+      "entries": {
+        "frontend": { "label": "CLI entry" },
+        "backend": { "label": "Locks & execution" },
+        "security": { "label": "Validation & contention" },
+        "database": { "label": "Installation prefix" },
+        "external": { "label": "Owner inspector" }
+      }
+    }
+  },
+  "lanes": [
+    { "id": "entry", "label": "CLI & Validation" },
+    { "id": "locks", "label": "Locks & Execution" },
+    { "id": "guards", "label": "Contention & Inspection", "variant": "exception" }
+  ],
+  "phases": [
+    { "id": "parse", "label": "1. Parse & Validate", "fromCol": 0, "toCol": 1 },
+    { "id": "lock", "label": "2. Acquire Locks", "fromCol": 2, "toCol": 2, "variant": "emphasis" },
+    { "id": "execute", "label": "3. Build, Install & Inspect", "fromCol": 3, "toCol": 4, "variant": "dashed" }
+  ],
+  "mainPath": [
+    "cli_parse",
+    "preset_check",
+    "build_lock",
+    "run_build",
+    "runtime_lock"
+  ],
+  "nodes": [
+    {
+      "id": "cli_parse",
+      "lane": "entry",
+      "col": 0,
+      "type": "frontend",
+      "label": "CLI Entry",
+      "sublabel": "actions + timeouts",
+      "sources": [
+        { "path": "cubrid_build_coordinator/cli.py", "line": 33, "end_line": 71 },
+        { "path": "cubrid_build_coordinator/actions.py", "line": 28, "end_line": 82 }
+      ]
+    },
+    {
+      "id": "preset_check",
+      "lane": "entry",
+      "col": 1,
+      "type": "security",
+      "label": "Preset & Path Check",
+      "sublabel": "binaryDir + prefix + DESTDIR",
+      "sources": [
+        { "path": "cubrid_build_coordinator/presets.py", "line": 216, "end_line": 264 }
+      ]
+    },
+    {
+      "id": "build_lock",
+      "lane": "locks",
+      "col": 2,
+      "type": "backend",
+      "label": "Build Lock",
+      "sublabel": "flock build-<sha256>",
+      "sources": [
+        { "path": "cubrid_build_coordinator/locks.py", "line": 14, "end_line": 34 },
+        { "path": "cubrid_build_coordinator/locks.py", "line": 46, "end_line": 95 }
+      ]
+    },
+    {
+      "id": "run_build",
+      "lane": "locks",
+      "col": 3,
+      "type": "backend",
+      "label": "Configure / Build",
+      "sublabel": "cmake under build lock",
+      "sources": [
+        { "path": "cubrid_build_coordinator/coordinator.py", "line": 108, "end_line": 116 },
+        { "path": "cubrid_build_coordinator/processes.py", "line": 10, "end_line": 58 }
+      ]
+    },
+    {
+      "id": "runtime_lock",
+      "lane": "locks",
+      "col": 4,
+      "type": "database",
+      "label": "Install / Runtime",
+      "sublabel": "runtime lock + workenv",
+      "sources": [
+        { "path": "cubrid_build_coordinator/coordinator.py", "line": 94, "end_line": 106 },
+        { "path": "cubrid_build_coordinator/coordinator.py", "line": 118, "end_line": 139 },
+        { "path": "cubrid_build_coordinator/workenv.py", "line": 27, "end_line": 55 }
+      ]
+    },
+    {
+      "id": "busy_exit",
+      "lane": "guards",
+      "col": 2,
+      "type": "security",
+      "label": "Busy Exit 75",
+      "sublabel": "defer install & retry",
+      "sources": [
+        { "path": "cubrid_build_coordinator/coordinator.py", "line": 76, "end_line": 92 },
+        { "path": "cubrid_build_coordinator/processes.py", "line": 61, "end_line": 82 }
+      ]
+    },
+    {
+      "id": "lock_inspect",
+      "lane": "guards",
+      "col": 3,
+      "type": "external",
+      "label": "Lock Inspector",
+      "sublabel": "locks --all --json",
+      "sources": [
+        { "path": "cubrid_build_coordinator/status.py", "line": 127, "end_line": 164 },
+        { "path": "cubrid_build_coordinator/status.py", "line": 209, "end_line": 233 }
+      ]
+    }
+  ],
+  "edges": [
+    { "id": "cli-to-preset", "from": "cli_parse", "to": "preset_check", "label": "args valid", "variant": "emphasis" },
+    { "id": "preset-to-buildlock", "from": "preset_check", "to": "build_lock", "label": "paths match", "variant": "emphasis" },
+    { "id": "buildlock-to-run", "from": "build_lock", "to": "run_build", "label": "acquired", "variant": "emphasis" },
+    { "id": "buildlock-to-busy", "from": "build_lock", "to": "busy_exit", "label": "locked / active", "variant": "security", "role": "error" },
+    { "id": "run-to-runtime", "from": "run_build", "to": "runtime_lock", "label": "artifacts ready", "variant": "emphasis" },
+    { "id": "runtime-to-busy", "from": "runtime_lock", "to": "busy_exit", "label": "prefix busy", "variant": "security", "role": "error" },
+    { "id": "busy-to-inspect", "from": "busy_exit", "to": "lock_inspect", "label": "report owner", "variant": "dashed", "role": "branch" }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Explicit Build Stages",
+      "items": [
+        "configure -> build -> install; build-and-install combines the last two",
+        "build completes under the build lock even while CUBRID is running"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Deferred Contention (Exit 75)",
+      "items": [
+        "Ordinary installs wait 0s and never stop running processes",
+        "Use --stop-runtime or retry install once the prefix is idle"
+      ]
+    }
+  ]
+}
